@@ -1,5 +1,11 @@
 import { ExamSet } from '@/lib/types';
 
+const REPORT_LEGEND_HST = [
+  { symbol: 'H', meaning: 'Henry popełnił samobójstwo' },
+  { symbol: 'S', meaning: 'świadek był zastraszony' },
+  { symbol: 'T', meaning: 'testament odnaleziono' },
+];
+
 export const EXAM_SETS_2022_PART_C: ExamSet[] = [
   // =========================================================================
   // KOLOKWIUM 2022 — ARKUSZ 5 (12 zadań)
@@ -274,6 +280,29 @@ export const EXAM_SETS_2022_PART_C: ExamSet[] = [
         category: 'Rachunek zdań · Wnioskowanie',
         reportQuote:
           'Henry nie popełnił samobójstwa lub też, jeśli świadek był zastraszony, to testamentu nie odnaleziono. Jeśli Henry popełnił samobójstwo, to świadek nie był zastraszony. Jeśli testamentu nie odnaleziono, to świadek był zastraszony. Jeśli świadek nie był zastraszony to testamentu nie odnaleziono.',
+        reportBreakdown: {
+          legend: REPORT_LEGEND_HST,
+          items: [
+            {
+              sentence:
+                'Henry nie popełnił samobójstwa lub też, jeśli świadek był zastraszony, to testamentu nie odnaleziono.',
+              formula: '¬H ∨ (S → ¬T)',
+              note: '„lub też” = ∨, „jeśli …, to …” = →',
+            },
+            {
+              sentence: 'Jeśli Henry popełnił samobójstwo, to świadek nie był zastraszony.',
+              formula: 'H → ¬S',
+            },
+            {
+              sentence: 'Jeśli testamentu nie odnaleziono, to świadek był zastraszony.',
+              formula: '¬T → S',
+            },
+            {
+              sentence: 'Jeśli świadek nie był zastraszony to testamentu nie odnaleziono.',
+              formula: '¬S → ¬T',
+            },
+          ],
+        },
         prompt: 'Co komendant policji może wywnioskować z powyższego raportu (poza oczywistym faktem, że należy zwolnić aspiranta)?',
         options: [
           { letter: 'A', text: 'Henry popełnił samobójstwo i testamentu nie odnaleziono.' },

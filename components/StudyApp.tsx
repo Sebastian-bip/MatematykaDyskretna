@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Calculator,
@@ -389,7 +390,7 @@ export default function StudyApp() {
   const totalAllExamQuestions = TOTAL_2025 + TOTAL_2022;
 
   return (
-    <div className="min-h-screen print:min-h-0 print:block print:bg-white flex flex-col bg-[#f5efe2] text-[#1c1917] dark:bg-[#0F1419] dark:text-[#E6EDF3] transition-colors">
+    <div className="min-h-screen overflow-x-clip print:min-h-0 print:block print:bg-white flex flex-col bg-[#f5efe2] text-[#1c1917] dark:bg-[#0F1419] dark:text-[#E6EDF3] transition-colors">
       {/* ====================================================================
           TOP NAVIGATION BAR (3-Zone Contract: Brand · Nav Tabs · Controls)
          ==================================================================== */}
@@ -457,7 +458,7 @@ export default function StudyApp() {
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                 examMode
                   ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white hover:bg-[#1E40AF]'
-                  : 'border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA]'
+                  : 'border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631]'
               }`}
             >
               <ClipboardCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -968,7 +969,7 @@ export default function StudyApp() {
                   <button
                     type="button"
                     onClick={() => setSelectedItemId(TOPIC_UNITS[0].id)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors sm:whitespace-nowrap shrink-0"
                   >
                     Rozpocznij od Działu 1
                     <ArrowRight className="w-4 h-4" />
@@ -977,7 +978,7 @@ export default function StudyApp() {
                   <button
                     type="button"
                     onClick={() => handleSelectExamSet('k22-arkusz-1', false)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] transition-colors whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] transition-colors sm:whitespace-nowrap shrink-0"
                   >
                     Kolokwium 2022 (5 arkuszy · 60 zadań)
                   </button>
@@ -985,7 +986,7 @@ export default function StudyApp() {
                   <button
                     type="button"
                     onClick={() => handleSelectExamSet('zestaw-a', false)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#fcf8ee] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] transition-colors whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#fcf8ee] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] transition-colors sm:whitespace-nowrap shrink-0"
                   >
                     Kolokwium 2025/26 (30 zadań)
                   </button>
@@ -1040,7 +1041,7 @@ export default function StudyApp() {
                         key={topic.id}
                         type="button"
                         onClick={() => setSelectedItemId(topic.id)}
-                        className="text-left rounded-xl border border-[#e4dccb] dark:border-[#262F3B] bg-[#f7f1e3]/70 dark:bg-[#12171F] hover:border-[#1D4ED8] hover:bg-[#efe7d6]/60 dark:hover:border-[#60A5FA] p-4 transition-colors group"
+                        className="text-left rounded-xl border border-[#e4dccb] dark:border-[#262F3B] bg-[#f7f1e3]/70 dark:bg-[#12171F] hover:border-[#1D4ED8] hover:bg-[#efe7d6]/60 dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] p-4 transition-colors group"
                       >
                         <div className="flex items-center justify-between gap-2 text-xs text-[#6b6256] dark:text-[#94A3B8]">
                           <span className="font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
@@ -1071,19 +1072,60 @@ export default function StudyApp() {
           )}
 
           {activeTab === 'tematy' && activeTopic && (
-            <TopicView
-              key={activeTopic.id}
-              topic={activeTopic}
-              isCompleted={completedIds.includes(activeTopic.id)}
-              onToggleCompleted={() => toggleCompleted(activeTopic.id)}
-              hasPrev={TOPIC_UNITS.findIndex((t) => t.id === activeTopic.id) > 0}
-              hasNext={
-                TOPIC_UNITS.findIndex((t) => t.id === activeTopic.id) <
-                TOPIC_UNITS.length - 1
-              }
-              onPrev={() => navigateTopic(-1)}
-              onNext={() => navigateTopic(1)}
-            />
+            <div>
+              {/* Mobile Quick Topic Switcher */}
+              <div className="lg:hidden mb-4 rounded-2xl border border-[#e4dccb] dark:border-[#2B333E] bg-[#fffdf7] dark:bg-[#161B22] p-3 shadow-xs">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectItem(null)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] touch-manipulation"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Spis działów
+                  </button>
+                  <span className="text-[11px] text-[#6b6256] dark:text-[#94A3B8]">
+                    Dział {activeTopic.number} z {TOPIC_UNITS.length}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  {TOPIC_UNITS.map((t) => {
+                    const isCurrent = t.id === activeTopic.id;
+                    const isDone = completedIds.includes(t.id);
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => handleSelectItem(t.id)}
+                        className={`px-3 h-8 rounded-lg border text-xs font-semibold shrink-0 transition-colors touch-manipulation ${
+                          isCurrent
+                            ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                            : isDone
+                            ? 'border-[#059669]/50 bg-[#ebf7f0] text-[#065F46] dark:border-[#10B981]/50 dark:bg-[#064E3B]/35 dark:text-[#A7F3D0]'
+                            : 'border-[#e4dccb] dark:border-[#2A3341] bg-[#f7f1e3] dark:bg-[#12171F] text-[#44403c] dark:text-[#CBD5E1]'
+                        }`}
+                      >
+                        Dział {t.number}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <TopicView
+                key={activeTopic.id}
+                topic={activeTopic}
+                isCompleted={completedIds.includes(activeTopic.id)}
+                onToggleCompleted={() => toggleCompleted(activeTopic.id)}
+                hasPrev={TOPIC_UNITS.findIndex((t) => t.id === activeTopic.id) > 0}
+                hasNext={
+                  TOPIC_UNITS.findIndex((t) => t.id === activeTopic.id) <
+                  TOPIC_UNITS.length - 1
+                }
+                onPrev={() => navigateTopic(-1)}
+                onNext={() => navigateTopic(1)}
+              />
+            </div>
           )}
 
           {/* ================================================================
@@ -1164,7 +1206,7 @@ export default function StudyApp() {
                   <button
                     type="button"
                     onClick={() => setSelectedItemId(activeExamSet.questions[0].id)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors sm:whitespace-nowrap shrink-0"
                   >
                     Rozpocznij od Zadania {activeExamSet.questions[0].number}
                     <ArrowRight className="w-4 h-4" />
@@ -1176,7 +1218,7 @@ export default function StudyApp() {
                       setExamMode(true);
                       setSelectedItemId(activeExamSet.questions[0].id);
                     }}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] transition-colors whitespace-nowrap shrink-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] transition-colors sm:whitespace-nowrap shrink-0"
                   >
                     <ClipboardCheck className="w-4 h-4" />
                     Rozwiąż jako sprawdzian (+1/−1/0)
@@ -1198,7 +1240,7 @@ export default function StudyApp() {
                         key={q.id}
                         type="button"
                         onClick={() => setSelectedItemId(q.id)}
-                        className="text-left rounded-xl border border-[#e4dccb] dark:border-[#262F3B] bg-[#f7f1e3]/70 dark:bg-[#12171F] hover:border-[#1D4ED8] hover:bg-[#efe7d6]/60 dark:hover:border-[#60A5FA] p-4 transition-colors group"
+                        className="text-left rounded-xl border border-[#e4dccb] dark:border-[#262F3B] bg-[#f7f1e3]/70 dark:bg-[#12171F] hover:border-[#1D4ED8] hover:bg-[#efe7d6]/60 dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] p-4 transition-colors group"
                       >
                         <div className="flex items-center justify-between gap-2 text-xs text-[#6b6256] dark:text-[#94A3B8]">
                           <span>
@@ -1231,30 +1273,101 @@ export default function StudyApp() {
           )}
 
           {!isHiddenKeyActive && activeExamSet && activeQuestion && (
-            <ExamQuestionView
-              key={activeQuestion.id}
-              setLabel={activeExamSet.shortLabel}
-              question={activeQuestion}
-              isCompleted={completedIds.includes(activeQuestion.id)}
-              onToggleCompleted={() => toggleCompleted(activeQuestion.id)}
-              hasPrev={
-                activeExamSet.questions.findIndex((q) => q.id === activeQuestion.id) > 0
-              }
-              hasNext={
-                activeExamSet.questions.findIndex((q) => q.id === activeQuestion.id) <
-                activeExamSet.questions.length - 1
-              }
-              onPrev={() => navigateQuestion(-1)}
-              onNext={() => navigateQuestion(1)}
-              examMode={examMode}
-              selectedAnswers={examState.selected[activeQuestion.id] ?? []}
-              isCheckedInExamMode={!!examState.checked[activeQuestion.id]}
-              onToggleAnswer={(letter) =>
-                toggleAnswerForQuestion(activeQuestion.id, letter)
-              }
-              onCheckAnswer={() => checkAnswerForQuestion(activeQuestion.id)}
-              onResetAnswer={() => resetAnswerForQuestion(activeQuestion.id)}
-            />
+            <div>
+              {/* Mobile Quick Question Switcher */}
+              <div className="lg:hidden mb-4 rounded-2xl border border-[#e4dccb] dark:border-[#2B333E] bg-[#fffdf7] dark:bg-[#161B22] p-3 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectItem(null)}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] touch-manipulation"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      Spis zadań
+                    </button>
+                    <span className="text-[#d6ccb8] dark:text-[#2F3946]" aria-hidden="true">
+                      |
+                    </span>
+                    <span className="text-xs font-semibold text-[#1c1917] dark:text-[#F1F5F9]">
+                      {activeExamSet.tabLabel}
+                    </span>
+                  </div>
+
+                  {examMode && examSetSummary && (
+                    <span className="font-mono text-[11px] font-semibold tabular-nums text-[#1D4ED8] dark:text-[#60A5FA]">
+                      {examSetSummary.totalPoints} pkt · {examSetSummary.checkedCount}/
+                      {examSetSummary.totalQuestions}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  {activeExamSet.questions.map((q) => {
+                    const isCurrent = q.id === activeQuestion.id;
+                    const isDone = completedIds.includes(q.id);
+                    const isChecked = !!examState.checked[q.id];
+                    const qScore = isChecked
+                      ? scoreExamQuestion(examState.selected[q.id] ?? [], q.correctLetters).points
+                      : null;
+
+                    let pillClass =
+                      'border-[#e4dccb] dark:border-[#2A3341] bg-[#f7f1e3] dark:bg-[#12171F] text-[#44403c] dark:text-[#CBD5E1]';
+                    if (isCurrent) {
+                      pillClass = 'border-[#1D4ED8] bg-[#1D4ED8] text-white';
+                    } else if (examMode && qScore !== null) {
+                      pillClass =
+                        qScore > 0
+                          ? 'border-[#059669]/50 bg-[#ebf7f0] text-[#065F46] dark:border-[#10B981]/50 dark:bg-[#064E3B]/35 dark:text-[#A7F3D0]'
+                          : qScore < 0
+                          ? 'border-[#DC2626]/50 bg-[#FEF2F2] text-[#991B1B] dark:border-[#EF4444]/50 dark:bg-[#7F1D1D]/35 dark:text-[#FCA5A5]'
+                          : 'border-[#d6ccb8] dark:border-[#2F3946] bg-[#efe7d6] dark:bg-[#1E2631] text-[#575046] dark:text-[#CBD5E1]';
+                    } else if (isDone) {
+                      pillClass =
+                        'border-[#059669]/50 bg-[#ebf7f0] text-[#065F46] dark:border-[#10B981]/50 dark:bg-[#064E3B]/35 dark:text-[#A7F3D0]';
+                    }
+
+                    return (
+                      <button
+                        key={q.id}
+                        type="button"
+                        onClick={() => handleSelectItem(q.id)}
+                        aria-label={`Przejdź do zadania ${q.number}`}
+                        aria-current={isCurrent ? 'step' : undefined}
+                        className={`min-w-[34px] h-8 px-2 rounded-lg border font-mono text-xs font-semibold shrink-0 transition-colors touch-manipulation tabular-nums ${pillClass}`}
+                      >
+                        {q.number}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <ExamQuestionView
+                key={activeQuestion.id}
+                setLabel={activeExamSet.shortLabel}
+                question={activeQuestion}
+                isCompleted={completedIds.includes(activeQuestion.id)}
+                onToggleCompleted={() => toggleCompleted(activeQuestion.id)}
+                hasPrev={
+                  activeExamSet.questions.findIndex((q) => q.id === activeQuestion.id) > 0
+                }
+                hasNext={
+                  activeExamSet.questions.findIndex((q) => q.id === activeQuestion.id) <
+                  activeExamSet.questions.length - 1
+                }
+                onPrev={() => navigateQuestion(-1)}
+                onNext={() => navigateQuestion(1)}
+                examMode={examMode}
+                selectedAnswers={examState.selected[activeQuestion.id] ?? []}
+                isCheckedInExamMode={!!examState.checked[activeQuestion.id]}
+                onToggleAnswer={(letter) =>
+                  toggleAnswerForQuestion(activeQuestion.id, letter)
+                }
+                onCheckAnswer={() => checkAnswerForQuestion(activeQuestion.id)}
+                onResetAnswer={() => resetAnswerForQuestion(activeQuestion.id)}
+              />
+            </div>
           )}
 
           {/* ================================================================

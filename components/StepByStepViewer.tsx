@@ -26,7 +26,7 @@ export default function StepByStepViewer({
   const shownSteps = steps.slice(0, visibleCount);
 
   return (
-    <section className="rounded-2xl border border-[#e4dccb] dark:border-[#2B333E] bg-[#fffdf7] dark:bg-[#161B22] p-5 sm:p-6">
+    <section className="rounded-2xl border border-[#e4dccb] dark:border-[#2B333E] bg-[#fffdf7] dark:bg-[#161B22] p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#ede6d7] dark:border-[#242C37]">
         <div>
           <h3 className="text-base sm:text-lg font-semibold text-[#1c1917] dark:text-[#F1F5F9]">
@@ -149,12 +149,12 @@ export default function StepByStepViewer({
         </div>
       )}
 
-      <div className="mt-5 pt-4 border-t border-[#ede6d7] dark:border-[#242C37] flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-5 pt-4 border-t border-[#ede6d7] dark:border-[#242C37] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={() => setVisibleCount((c) => Math.max(1, c - 1))}
           disabled={visibleCount <= 1}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[#d6ccb8] dark:border-[#2F3946] text-[#44403c] dark:text-[#CBD5E1] hover:bg-[#efe7d6] dark:hover:bg-[#1E2631] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-0 text-xs sm:text-sm font-medium rounded-lg border border-[#d6ccb8] dark:border-[#2F3946] text-[#44403c] dark:text-[#CBD5E1] hover:bg-[#efe7d6] dark:hover:bg-[#1E2631] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 touch-manipulation"
         >
           <ChevronLeft className="w-4 h-4" />
           Poprzedni krok
@@ -164,7 +164,7 @@ export default function StepByStepViewer({
           <button
             type="button"
             onClick={() => setVisibleCount((c) => Math.min(steps.length, c + 1))}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors whitespace-nowrap shrink-0"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 text-xs sm:text-sm font-medium rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors whitespace-nowrap shrink-0 touch-manipulation"
           >
             Następny krok ({visibleCount + 1} / {steps.length})
             <ChevronRight className="w-4 h-4" />

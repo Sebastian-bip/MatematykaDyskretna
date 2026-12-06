@@ -1,5 +1,11 @@
 import { ExamSet } from '@/lib/types';
 
+const REPORT_LEGEND_HST = [
+  { symbol: 'H', meaning: 'Henry popełnił samobójstwo' },
+  { symbol: 'S', meaning: 'świadek był zastraszony' },
+  { symbol: 'T', meaning: 'testament odnaleziono' },
+];
+
 export const EXAM_SETS: ExamSet[] = [
   // =========================================================================
   // ZESTAW A (12 zadań: Grupa 3 str 1/2 + Wersja 1 str 2/2, rok 2025/26)
@@ -348,6 +354,29 @@ export const EXAM_SETS: ExamSet[] = [
           'Co komendant policji może wywnioskować z powyższego raportu (poza oczywistym faktem, że należy zwolnić aspiranta)?',
         reportQuote:
           'Testamentu nie odnaleziono lub też, jeśli Henry nie popełnił samobójstwa, to świadek był zastraszony. Jeśli testament odnaleziono, to Henry popełnił samobójstwo. Jeśli świadek był zastraszony, to Henry nie popełnił samobójstwa. Jeśli Henry popełnił samobójstwo, to świadek był zastraszony.',
+        reportBreakdown: {
+          legend: REPORT_LEGEND_HST,
+          items: [
+            {
+              sentence:
+                'Testamentu nie odnaleziono lub też, jeśli Henry nie popełnił samobójstwa, to świadek był zastraszony.',
+              formula: '¬T ∨ (¬H → S)',
+              note: '„lub też” = ∨, „jeśli …, to …” = →',
+            },
+            {
+              sentence: 'Jeśli testament odnaleziono, to Henry popełnił samobójstwo.',
+              formula: 'T → H',
+            },
+            {
+              sentence: 'Jeśli świadek był zastraszony, to Henry nie popełnił samobójstwa.',
+              formula: 'S → ¬H',
+            },
+            {
+              sentence: 'Jeśli Henry popełnił samobójstwo, to świadek był zastraszony.',
+              formula: 'H → S',
+            },
+          ],
+        },
         options: [
           { letter: 'A', text: 'Świadek nie był zastraszony i testament odnaleziono.' },
           { letter: 'B', text: 'Świadek był zastraszony i testamentu nie odnaleziono.' },
@@ -954,6 +983,29 @@ export const EXAM_SETS: ExamSet[] = [
           'Co komendant policji może wywnioskować z powyższego raportu (poza oczywistym faktem, że należy zwolnić aspiranta)?',
         reportQuote:
           'Henry popełnił samobójstwo lub też, jeśli świadek był zastraszony, to testamentu nie odnaleziono. Jeśli Henry popełnił samobójstwo, to świadek nie był zastraszony. Jeśli testamentu nie odnaleziono, to świadek był zastraszony. Jeśli świadek nie był zastraszony to testamentu nie odnaleziono.',
+        reportBreakdown: {
+          legend: REPORT_LEGEND_HST,
+          items: [
+            {
+              sentence:
+                'Henry popełnił samobójstwo lub też, jeśli świadek był zastraszony, to testamentu nie odnaleziono.',
+              formula: 'H ∨ (S → ¬T)',
+              note: '„lub też” = ∨, „jeśli …, to …” = →',
+            },
+            {
+              sentence: 'Jeśli Henry popełnił samobójstwo, to świadek nie był zastraszony.',
+              formula: 'H → ¬S',
+            },
+            {
+              sentence: 'Jeśli testamentu nie odnaleziono, to świadek był zastraszony.',
+              formula: '¬T → S',
+            },
+            {
+              sentence: 'Jeśli świadek nie był zastraszony to testamentu nie odnaleziono.',
+              formula: '¬S → ¬T',
+            },
+          ],
+        },
         options: [
           { letter: 'A', text: 'Henry popełnił samobójstwo i testamentu nie odnaleziono.' },
           { letter: 'B', text: 'Świadek był zastraszony i Henry nie popełnił samobójstwa.' },
@@ -1249,6 +1301,29 @@ export const EXAM_SETS: ExamSet[] = [
           'Co komendant policji może wywnioskować z powyższego raportu (poza oczywistym faktem, że należy zwolnić aspiranta)?',
         reportQuote:
           'Henry nie popełnił samobójstwa lub też, jeśli świadek był zastraszony, to testamentu nie odnaleziono. Jeśli Henry popełnił samobójstwo, to świadek nie był zastraszony. Jeśli testamentu nie odnaleziono, to świadek był zastraszony. Jeśli świadek nie był zastraszony to testamentu nie odnaleziono.',
+        reportBreakdown: {
+          legend: REPORT_LEGEND_HST,
+          items: [
+            {
+              sentence:
+                'Henry nie popełnił samobójstwa lub też, jeśli świadek był zastraszony, to testamentu nie odnaleziono.',
+              formula: '¬H ∨ (S → ¬T)',
+              note: '„lub też” = ∨, „jeśli …, to …” = →',
+            },
+            {
+              sentence: 'Jeśli Henry popełnił samobójstwo, to świadek nie był zastraszony.',
+              formula: 'H → ¬S',
+            },
+            {
+              sentence: 'Jeśli testamentu nie odnaleziono, to świadek był zastraszony.',
+              formula: '¬T → S',
+            },
+            {
+              sentence: 'Jeśli świadek nie był zastraszony to testamentu nie odnaleziono.',
+              formula: '¬S → ¬T',
+            },
+          ],
+        },
         options: [
           { letter: 'A', text: 'Henry popełnił samobójstwo i testamentu nie odnaleziono.' },
           { letter: 'B', text: 'Świadek był zastraszony i Henry nie popełnił samobójstwa.' },

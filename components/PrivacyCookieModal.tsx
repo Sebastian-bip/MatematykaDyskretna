@@ -72,7 +72,7 @@ export default function PrivacyCookieModal({
             type="button"
             onClick={onClose}
             aria-label="Zamknij politykę prywatności"
-            className="rounded-lg border border-[#e4dccb] bg-[#fffdf7] p-1.5 text-[#57534e] transition-colors hover:bg-[#efe7d6] dark:border-[#2F3946] dark:bg-[#1E2631] dark:text-[#94A3B8] dark:hover:text-white"
+            className="rounded-lg border border-[#e4dccb] bg-[#fffdf7] p-1.5 text-[#57534e] transition-colors hover:bg-[#efe7d6] dark:border-[#2F3946] dark:bg-[#1E2631] dark:text-[#94A3B8] dark:hover:bg-[#273140] dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>

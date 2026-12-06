@@ -22,6 +22,7 @@ import {
   formatAllExamSetsAnswersTxt,
   formatExamSetAnswersTxt,
 } from './answer-key';
+import { getExamHint, splitReportSentences } from './exam-hints';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -291,4 +292,50 @@ test('Answer key TXT formatter outputs full answer texts without ABCD letters fo
   assert.ok(allTxt.includes('Kolokwium 2025/26 — Zestaw B'));
   assert.ok(allTxt.includes('Kolokwium 2025/26 — Zestaw C'));
   assert.ok(allTxt.endsWith('\n'));
+});
+
+test('Every police-report task has valid reportBreakdown and all 90 exam questions have spoiler-free hints', () => {
+  const quoteQuestions = ALL_EXAM_SETS.flatMap((s) => s.questions).filter((q) => !!q.reportQuote);
+  assert.equal(quoteQuestions.length, 8);
+
+  for (const q of quoteQuestions) {
+    assert.ok(q.reportBreakdown, `Missing reportBreakdown for ${q.id}`);
+    assert.deepEqual(
+      q.reportBreakdown.legend.map((l) => l.symbol),
+      ['H', 'S', 'T']
+    );
+    assert.equal(q.reportBreakdown.items.length, 4);
+    assert.equal(
+      q.reportBreakdown.items.map((i) => i.sentence).join(' '),
+      q.reportQuote
+    );
+    assert.deepEqual(
+      splitReportSentences(q.reportQuote!),
+      q.reportBreakdown.items.map((i) => i.sentence)
+    );
+    for (const item of q.reportBreakdown.items) {
+      assert.doesNotThrow(
+        () => parseInfixFormula(item.formula),
+        `Invalid formula in ${q.id}: ${item.formula}`
+      );
+    }
+  }
+
+  const allQuestions = ALL_EXAM_SETS.flatMap((s) => s.questions);
+  assert.equal(allQuestions.length, 90);
+  for (const q of allQuestions) {
+    const hint = getExamHint(q);
+    assert.ok(hint.text.trim().length > 20, `Empty hint for ${q.id}`);
+    assert.equal(
+      /poprawna odpowiedź|odpada|opcja [A-D]\b/i.test(hint.text),
+      false,
+      `Hint for ${q.id} must not spoil answers: ${hint.text}`
+    );
+    if (q.reportQuote) {
+      assert.ok(hint.legend && hint.legend.length === 3, `Hint legend missing for ${q.id}`);
+    }
+  }
+
+  const sampleSplit = splitReportSentences('Pierwsze zdanie. Drugie zdanie! Trzecie zdanie?');
+  assert.deepEqual(sampleSplit, ['Pierwsze zdanie.', 'Drugie zdanie!', 'Trzecie zdanie?']);
 });

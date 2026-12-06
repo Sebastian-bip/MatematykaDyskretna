@@ -106,7 +106,7 @@ export default function HiddenAnswerKeyView({
             onClick={() =>
               handleCopy('all', formatAllExamSetsAnswersTxt(examSets))
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] transition-colors whitespace-nowrap shrink-0"
           >
             {copiedId === 'all' ? (
               <>
@@ -159,7 +159,7 @@ export default function HiddenAnswerKeyView({
                     onClick={() => handleCopy(set.id, fullTxt)}
                     title={`Kopiuj odpowiedzi (${set.tabLabel})`}
                     aria-label={`Kopiuj odpowiedzi (${set.tabLabel})`}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#44403c] dark:text-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] transition-colors shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#44403c] dark:text-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] transition-colors shrink-0"
                   >
                     {isCopied ? (
                       <>

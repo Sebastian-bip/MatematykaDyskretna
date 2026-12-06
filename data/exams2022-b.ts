@@ -1,5 +1,11 @@
 import { ExamSet } from '@/lib/types';
 
+const REPORT_LEGEND_HST = [
+  { symbol: 'H', meaning: 'Henry popełnił samobójstwo' },
+  { symbol: 'S', meaning: 'świadek był zastraszony' },
+  { symbol: 'T', meaning: 'testament odnaleziono' },
+];
+
 export const EXAM_SETS_2022_PART_B: ExamSet[] = [
   // =========================================================================
   // KOLOKWIUM 2022 — ARKUSZ 3 (12 zadań)
@@ -290,6 +296,29 @@ export const EXAM_SETS_2022_PART_B: ExamSet[] = [
         category: 'Rachunek zdań · Wnioskowanie',
         reportQuote:
           'Świadek był zastraszony lub też, jeśli testament odnaleziono, to Henry popełnił samobójstwo. Jeśli świadek nie był zastraszony, to testamentu nie odnaleziono. Jeśli Henry popełnił samobójstwo to testament odnaleziono. Jeśli testamentu nie odnaleziono, to Henry popełnił samobójstwo.',
+        reportBreakdown: {
+          legend: REPORT_LEGEND_HST,
+          items: [
+            {
+              sentence:
+                'Świadek był zastraszony lub też, jeśli testament odnaleziono, to Henry popełnił samobójstwo.',
+              formula: 'S ∨ (T → H)',
+              note: '„lub też” = ∨, „jeśli …, to …” = →',
+            },
+            {
+              sentence: 'Jeśli świadek nie był zastraszony, to testamentu nie odnaleziono.',
+              formula: '¬S → ¬T',
+            },
+            {
+              sentence: 'Jeśli Henry popełnił samobójstwo to testament odnaleziono.',
+              formula: 'H → T',
+            },
+            {
+              sentence: 'Jeśli testamentu nie odnaleziono, to Henry popełnił samobójstwo.',
+              formula: '¬T → H',
+            },
+          ],
+        },
         prompt: 'Co komendant policji może wywnioskować z powyższego raportu (poza oczywistym faktem, że należy zwolnić aspiranta)?',
         options: [
           { letter: 'A', text: 'Świadek był zastraszony i testament odnaleziono.' },
@@ -768,6 +797,31 @@ export const EXAM_SETS_2022_PART_B: ExamSet[] = [
         category: 'Rachunek zdań · Wnioskowanie',
         reportQuote:
           'Henry nie popełnił samobójstwa i też, jeśli testament odnaleziono to świadek był zastraszony. Jeśli Henry popełnił samobójstwo, to świadek był zastraszony. Jeśli świadek był zastraszony to testamentu nie odnaleziono. Jeśli testament odnaleziono to świadek był zastraszony.',
+        reportBreakdown: {
+          legend: REPORT_LEGEND_HST,
+          items: [
+            {
+              sentence:
+                'Henry nie popełnił samobójstwa i też, jeśli testament odnaleziono to świadek był zastraszony.',
+              formula: '¬H ∧ (T → S)',
+              note: 'Uwaga: „i też” = koniunkcja (∧), a nie alternatywa!',
+            },
+            {
+              sentence: 'Jeśli Henry popełnił samobójstwo, to świadek był zastraszony.',
+              formula: 'H → S',
+            },
+            {
+              sentence: 'Jeśli świadek był zastraszony to testamentu nie odnaleziono.',
+              formula: 'S → ¬T',
+            },
+            {
+              sentence: 'Jeśli testament odnaleziono to świadek był zastraszony.',
+              formula: 'T → S',
+            },
+          ],
+        },
+        examHint:
+          'Zwróć szczególną uwagę na spójnik w 1. zdaniu („i też” oznacza koniunkcję ∧, nie alternatywę ∨). Zapisz wszystkie 4 przesłanki jako prawdziwe (= 1) i sprawdź, które zmienne są wyznaczone jednoznacznie.',
         prompt: 'Co komendant policji może wywnioskować z powyższego raportu (poza oczywistym faktem, że należy zwolnić aspiranta)?',
         options: [
           { letter: 'A', text: 'Henry popełnił samobójstwo i testament odnaleziono.' },

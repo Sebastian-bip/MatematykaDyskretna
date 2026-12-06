@@ -27,6 +27,17 @@ export interface ExamOption {
   isMath?: boolean;
 }
 
+export interface ReportBreakdownItem {
+  sentence: string;
+  formula: string;
+  note?: string;
+}
+
+export interface ReportBreakdown {
+  legend: { symbol: string; meaning: string }[];
+  items: ReportBreakdownItem[];
+}
+
 export interface ExamQuestion {
   id: string;
   number: number;
@@ -35,6 +46,8 @@ export interface ExamQuestion {
   prompt: string;
   formula?: string;
   reportQuote?: string;
+  reportBreakdown?: ReportBreakdown;
+  examHint?: string;
   options: ExamOption[];
   correctLetters: ('A' | 'B' | 'C' | 'D')[];
   photoSrc: string;
