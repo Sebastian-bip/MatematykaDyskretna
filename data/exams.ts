@@ -1574,7 +1574,13 @@ export const EXAM_SETS: ExamSet[] = [
 ];
 
 export { EXAM_SETS_2022 } from './exams2022';
+export { EXAM_SETS_2026 } from './exams2026';
 import { EXAM_SETS_2022 as _EXAM_SETS_2022 } from './exams2022';
+import { EXAM_SETS_2026 as _EXAM_SETS_2026 } from './exams2026';
 
-export const ALL_EXAM_SETS: ExamSet[] = [...EXAM_SETS, ..._EXAM_SETS_2022];
+export const ALL_EXAM_SETS: ExamSet[] = [
+  ..._EXAM_SETS_2026,
+  ...EXAM_SETS,
+  ..._EXAM_SETS_2022,
+];
 

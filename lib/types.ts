@@ -1,4 +1,4 @@
-export type MainTabId = 'tematy' | 'kolokwium-2025' | 'kolokwium-2022' | 'narzedzia';
+export type MainTabId = 'tematy' | 'kolokwium-2026' | 'kolokwium-2025' | 'kolokwium-2022' | 'narzedzia';
 
 export interface GlossaryItem {
   term: string;
@@ -58,6 +58,7 @@ export interface ExamQuestion {
 }
 
 export type ExamSetId =
+  | 'k26-arkusz-1'
   | 'zestaw-a'
   | 'zestaw-b'
   | 'zestaw-c'
@@ -69,7 +70,7 @@ export type ExamSetId =
 
 export interface ExamSet {
   id: ExamSetId;
-  year: '2025/26' | '2022';
+  year: '2026/27' | '2025/26' | '2022';
   tabLabel: string;
   shortLabel: string;
   title: string;

@@ -102,7 +102,7 @@ export default function PrivacyCookieModal({
             <p className="mt-1.5 text-xs sm:text-sm">
               Pliki cookies (ciasteczka) to niewielkie pliki tekstowe zapisywane w przeglądarce
               internetowej. Na naszej stronie służą wyłącznie do zapamiętania Twojego postępu w
-              nauce (które działy i zadania z kolokwiów 2025/26 oraz 2022 oznaczyłeś jako zrobione),
+              nauce (które działy i zadania z kolokwiów 2026/27, 2025/26 oraz 2022 oznaczyłeś jako zrobione),
               preferowanego motywu (dzienny kremowy lub nocny) oraz potwierdzenia komunikatu o
               ciasteczkach. Przy każdym wejściu na stronę aplikacja automatycznie odczytuje te
               ciasteczka od razu na początku ładowania.

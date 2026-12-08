@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
                   </div>
                   <p className="mt-1.5 text-xs sm:text-sm">
                     Zapisuje listę identyfikatorów działów i zadań oznaczonych jako zrobione (z
-                    Tematów 1–4, Kolokwium 2025/26 oraz Kolokwium 2022). Przy otwarciu strony
+                    Tematów 1–4 oraz Kolokwiów 2026/27, 2025/26 i 2022). Przy otwarciu strony
                     ciasteczko jest automatycznie odczytywane.
                   </p>
                 </div>

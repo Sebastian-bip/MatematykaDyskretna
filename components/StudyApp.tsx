@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   Sun,
 } from 'lucide-react';
-import { ALL_EXAM_SETS, EXAM_SETS, EXAM_SETS_2022 } from '@/data/exams';
+import { ALL_EXAM_SETS, EXAM_SETS, EXAM_SETS_2022, EXAM_SETS_2026 } from '@/data/exams';
 import { TOPIC_UNITS } from '@/data/topics';
 import {
   acceptCookieNotice,
@@ -44,11 +44,13 @@ interface StoredExamState {
   checked: Record<string, boolean>;
 }
 
+const TOTAL_2026 = EXAM_SETS_2026.reduce((acc, s) => acc + s.questions.length, 0);
 const TOTAL_2025 = EXAM_SETS.reduce((acc, s) => acc + s.questions.length, 0);
 const TOTAL_2022 = EXAM_SETS_2022.reduce((acc, s) => acc + s.questions.length, 0);
 
 const NAV_TABS: { id: MainTabId; label: string; mobileLabel: string }[] = [
   { id: 'tematy', label: 'Tematy 1–4', mobileLabel: 'Tematy' },
+  { id: 'kolokwium-2026', label: `Kolokwium 2026/27 (${TOTAL_2026})`, mobileLabel: 'Kolos 26/27' },
   { id: 'kolokwium-2025', label: `Kolokwium 2025/26 (${TOTAL_2025})`, mobileLabel: 'Kolos 25/26' },
   { id: 'kolokwium-2022', label: `Kolokwium 2022 (${TOTAL_2022})`, mobileLabel: 'Kolos 2022' },
   { id: 'narzedzia', label: 'Narzędzia i ściąga', mobileLabel: 'Narzędzia' },
@@ -57,9 +59,11 @@ const NAV_TABS: { id: MainTabId; label: string; mobileLabel: string }[] = [
 export default function StudyApp() {
   const [activeTab, setActiveTab] = useState<MainTabId>('tematy');
   const [selectedSetByTab, setSelectedSetByTab] = useState<{
+    'kolokwium-2026': ExamSetId;
     'kolokwium-2025': ExamSetId;
     'kolokwium-2022': ExamSetId;
   }>({
+    'kolokwium-2026': 'k26-arkusz-1',
     'kolokwium-2025': 'zestaw-a',
     'kolokwium-2022': 'k22-arkusz-1',
   });
@@ -203,7 +207,12 @@ export default function StudyApp() {
   const handleSelectExamSet = (setId: ExamSetId, openFirstQuestion = false) => {
     const targetSet = ALL_EXAM_SETS.find((s) => s.id === setId);
     if (!targetSet) return;
-    const tabKey = targetSet.year === '2022' ? 'kolokwium-2022' : 'kolokwium-2025';
+    const tabKey =
+      targetSet.year === '2026/27'
+        ? 'kolokwium-2026'
+        : targetSet.year === '2022'
+        ? 'kolokwium-2022'
+        : 'kolokwium-2025';
     setActiveTab(tabKey);
     setSelectedSetByTab((prev) => ({ ...prev, [tabKey]: setId }));
     setSelectedItemId(openFirstQuestion ? targetSet.questions[0]?.id ?? null : null);
@@ -239,9 +248,9 @@ export default function StudyApp() {
         setHiddenKeyOpen(false);
       }
       if (next && (activeTab === 'tematy' || activeTab === 'narzedzia')) {
-        setActiveTab('kolokwium-2022');
-        const firstSet = EXAM_SETS_2022[0];
-        setSelectedSetByTab((s) => ({ ...s, 'kolokwium-2022': firstSet.id }));
+        setActiveTab('kolokwium-2026');
+        const firstSet = EXAM_SETS_2026[0];
+        setSelectedSetByTab((s) => ({ ...s, 'kolokwium-2026': firstSet.id }));
         setSelectedItemId(firstSet.questions[0]?.id ?? null);
       }
       return next;
@@ -249,13 +258,18 @@ export default function StudyApp() {
   };
 
   const currentTabExamSets = useMemo(() => {
+    if (activeTab === 'kolokwium-2026') return EXAM_SETS_2026;
     if (activeTab === 'kolokwium-2025') return EXAM_SETS;
     if (activeTab === 'kolokwium-2022') return EXAM_SETS_2022;
     return null;
   }, [activeTab]);
 
   const activeExamSet = useMemo(() => {
-    if (activeTab === 'kolokwium-2025' || activeTab === 'kolokwium-2022') {
+    if (
+      activeTab === 'kolokwium-2026' ||
+      activeTab === 'kolokwium-2025' ||
+      activeTab === 'kolokwium-2022'
+    ) {
       const targetId = selectedSetByTab[activeTab];
       return ALL_EXAM_SETS.find((s) => s.id === targetId) ?? null;
     }
@@ -387,7 +401,7 @@ export default function StudyApp() {
     if (target) handleSelectItem(target.id);
   };
 
-  const totalAllExamQuestions = TOTAL_2025 + TOTAL_2022;
+  const totalAllExamQuestions = TOTAL_2026 + TOTAL_2025 + TOTAL_2022;
 
   return (
     <div className="min-h-screen overflow-x-clip print:min-h-0 print:block print:bg-white flex flex-col bg-[#f5efe2] text-[#1c1917] dark:bg-[#0F1419] dark:text-[#E6EDF3] transition-colors">
@@ -421,7 +435,7 @@ export default function StudyApp() {
           {/* Zone 2: Desktop Horizontal Tabs */}
           <nav
             aria-label="Główna nawigacja sekcji"
-            className="hidden lg:flex items-center h-full gap-1"
+            className="hidden xl:flex items-center h-full gap-1"
           >
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -431,7 +445,7 @@ export default function StudyApp() {
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative h-full px-3.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 flex items-center ${
+                  className={`relative h-full px-3 text-sm font-medium transition-colors whitespace-nowrap shrink-0 flex items-center ${
                     isActive
                       ? 'text-[#1D4ED8] dark:text-[#60A5FA]'
                       : 'text-[#575046] dark:text-[#94A3B8] hover:text-[#1c1917] dark:hover:text-[#F8FAFC]'
@@ -441,7 +455,7 @@ export default function StudyApp() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#1D4ED8] dark:bg-[#60A5FA] rounded-full"
+                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-current rounded-full"
                     />
                   )}
                 </button>
@@ -480,12 +494,12 @@ export default function StudyApp() {
           </div>
         </div>
 
-        {/* Mobile / Tablet Compact 4-Column Tab Bar */}
+        {/* Mobile / Tablet Compact Single-Row Tab Bar */}
         <nav
           aria-label="Nawigacja mobilna"
-          className="lg:hidden border-t border-[#ede6d7] dark:border-[#242C37]"
+          className="xl:hidden border-t border-[#ede6d7] dark:border-[#242C37]"
         >
-          <div className="grid grid-cols-4 px-2 gap-0.5">
+          <div className="flex items-center overflow-x-auto sm:grid sm:grid-cols-5 px-2 gap-0.5">
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -494,7 +508,7 @@ export default function StudyApp() {
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-1.5 py-2 text-[11px] sm:text-xs font-medium text-center truncate transition-colors ${
+                  className={`relative flex-none whitespace-nowrap px-2.5 sm:px-1.5 py-2 text-[11px] sm:text-xs font-medium text-center transition-colors ${
                     isActive
                       ? 'text-[#1D4ED8] dark:text-[#60A5FA]'
                       : 'text-[#575046] dark:text-[#94A3B8]'
@@ -504,7 +518,7 @@ export default function StudyApp() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#1D4ED8] dark:bg-[#60A5FA] rounded-full"
+                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-current rounded-full"
                     />
                   )}
                 </button>
@@ -533,6 +547,8 @@ export default function StudyApp() {
                 <h2 className="text-sm font-bold text-[#1c1917] dark:text-[#F8FAFC]">
                   {activeTab === 'tematy'
                     ? 'Tematy 1–4 (Zad_MDL)'
+                    : activeTab === 'kolokwium-2026'
+                    ? 'Kolokwium 2026/27 (1 arkusz)'
                     : activeTab === 'kolokwium-2022'
                     ? 'Kolokwium 2022 (5 arkuszy)'
                     : activeTab === 'kolokwium-2025'
@@ -950,7 +966,7 @@ export default function StudyApp() {
                   <span aria-hidden="true">·</span>
                   <span>4 działy obowiązkowe</span>
                   <span aria-hidden="true">·</span>
-                  <span>{totalAllExamQuestions} zadań z kolokwiów (2025/26 + 2022)</span>
+                  <span>{totalAllExamQuestions} zadań z kolokwiów (2026/27 + 2025/26 + 2022)</span>
                 </div>
 
                 <h1 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#1c1917] dark:text-[#F8FAFC] text-balance">
@@ -961,8 +977,8 @@ export default function StudyApp() {
                   Kompletne opracowanie tematów 1–4 z listy zadań{' '}
                   <span className="font-mono text-xs sm:text-sm">Zad_MDL</span> oraz wykładów z
                   przedmiotu, połączone z pełnymi, krok po kroku rozwiązanymi arkuszami z kolokwium
-                  2025/26 (30 zadań) oraz 2022 (5 arkuszy, 60 zadań) wraz ze zdjęciami oryginalnych
-                  kartek.
+                  2026/27 (12 zadań), 2025/26 (30 zadań) oraz 2022 (5 arkuszy, 60 zadań) wraz ze
+                  zdjęciami oryginalnych kartek.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -973,6 +989,14 @@ export default function StudyApp() {
                   >
                     Rozpocznij od Działu 1
                     <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleSelectExamSet('k26-arkusz-1', false)}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-[#d6ccb8] dark:border-[#2F3946] bg-[#f7f1e3] dark:bg-[#12171F] text-[#1c1917] dark:text-[#E2E8F0] hover:border-[#1D4ED8] hover:bg-[#efe7d6] dark:hover:border-[#60A5FA] dark:hover:bg-[#1E2631] transition-colors sm:whitespace-nowrap shrink-0"
+                  >
+                    Kolokwium 2026/27 (12 zadań)
                   </button>
 
                   <button
@@ -1006,7 +1030,7 @@ export default function StudyApp() {
 
                   <div className="rounded-xl border border-[#e4dccb] dark:border-[#262F3B] bg-[#f7f1e3]/75 dark:bg-[#12171F] p-4">
                     <div className="text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-                      2. Arkusze 2025/26 i 2022 krok po kroku
+                      2. Arkusze 2026/27, 2025/26 i 2022 krok po kroku
                     </div>
                     <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#44403c] dark:text-[#CBD5E1]">
                       Łącznie {totalAllExamQuestions} zadań rozpisanych od Kroku 1 ze słowniczkiem
@@ -1385,7 +1409,7 @@ export default function StudyApp() {
       <footer className="no-print mt-8 border-t border-[#e4dccb] dark:border-[#242C37] bg-[#fffdf7] dark:bg-[#161B22] py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6b6256] dark:text-[#94A3B8]">
           <span>
-            Matematyka Dyskretna z Logiką · Tematy 1–4, Kolokwium 2025/26 i Kolokwium 2022
+            Matematyka Dyskretna z Logiką · Tematy 1–4, Kolokwium 2026/27, 2025/26 i 2022
           </span>
           <div className="flex flex-wrap items-center gap-4">
             <span className="hidden sm:inline">
